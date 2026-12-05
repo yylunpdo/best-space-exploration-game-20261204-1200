@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOIDFARER — Survey of the Far Reaches</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #04060f; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #hud { position: fixed; inset: 0; pointer-events: none; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #e8eefc; }
+  #hud.hidden { display: none; }
+  .panel { position: absolute; background: rgba(8, 14, 32, 0.94); border: 1px solid rgba(127, 212, 255, 0.35); border-radius: 8px; padding: 10px 12px; }
+  .label { font-size: 10px; letter-spacing: 0.14em; color: #93a1c0; text-transform: uppercase; }
+  .value { font-size: 20px; font-weight: 700; line-height: 1.15; }
+  #hud-topleft { top: 12px; left: 12px; width: 208px; }
+  .gauge { margin-top: 8px; }
+  .gauge .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .gauge .bar { height: 8px; border-radius: 4px; background: rgba(232, 238, 252, 0.15); margin-top: 3px; overflow: hidden; }
+  .gauge .fill { height: 100%; border-radius: 4px; transition: width 0.15s linear; }
+  #fuel-fill { background: #7fd4ff; width: 100%; }
+  #hull-fill { background: #7CFC98; width: 100%; }
+  .fill.low { background: #ff5a4e !important; }
+  #hud-topcenter { top: 12px; left: 50%; transform: translateX(-50%); text-align: center; min-width: 300px; }
+  #clock { font-size: 30px; font-weight: 800; line-height: 1.05; }
+  #clock.urgent { color: #ff5a4e; }
+  #objective { font-size: 12px; color: #93a1c0; margin-top: 2px; }
+  #hud-topright { position: absolute; top: 12px; right: 12px; display: flex; gap: 10px; }
+  #hud-topright .panel { position: static; min-width: 92px; text-align: right; }
+  #hud-bottomleft { left: 12px; bottom: 12px; width: 400px; }
+  #log { list-style: none; margin: 6px 0 0; padding: 0; font-size: 12px; line-height: 1.5; color: #c6d2ea; }
+  #log li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #hud-bottomright { right: 12px; bottom: 12px; text-align: center; }
+  #minimap { display: block; border-radius: 4px; }
+  #banner { position: absolute; top: 96px; left: 50%; transform: translateX(-50%); padding: 8px 18px; border-radius: 6px; background: rgba(120, 40, 10, 0.88); border: 1px solid #ff9a3d; color: #ffd9a8; font-weight: 700; font-size: 14px; letter-spacing: 0.04em; display: none; white-space: nowrap; }
+  #banner.show { display: block; }
+  #scan-status { position: absolute; bottom: 118px; left: 50%; transform: translateX(-50%); padding: 6px 14px; border-radius: 6px; background: rgba(8, 40, 36, 0.88); border: 1px solid #5ef2e0; color: #5ef2e0; font-weight: 600; font-size: 13px; display: none; white-space: nowrap; }
+  #scan-status.show { display: block; }
+  #help { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); font-size: 11px; color: rgba(147, 161, 192, 0.8); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="VOIDFARER: fly a survey ship, scan planets, dock to collect resources before the mission clock runs out"></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="hud" class="hidden">
+  <div id="hud-topleft" class="panel">
+    <div class="gauge">
+      <div class="row"><span class="label">Fuel</span><span class="value" id="fuel-text" style="font-size:14px">100%</span></div>
+      <div class="bar"><div class="fill" id="fuel-fill"></div></div>
+    </div>
+    <div class="gauge">
+      <div class="row"><span class="label">Hull</span><span class="value" id="hull-text" style="font-size:14px">100%</span></div>
+      <div class="bar"><div class="fill" id="hull-fill"></div></div>
+    </div>
+  </div>
+  <div id="hud-topcenter" class="panel">
+    <div class="label">Mission clock</div>
+    <div id="clock">8:00</div>
+    <div id="objective"></div>
+  </div>
+  <div id="hud-topright">
+    <div class="panel"><div class="label">Credits</div><div class="value" id="credits">0 CR</div></div>
+    <div class="panel"><div class="label">Survey</div><div class="value" id="survey">0</div></div>
+    <div class="panel"><div class="label">Score</div><div class="value" id="score">0</div></div>
+  </div>
+  <div id="hud-bottomleft" class="panel">
+    <div class="label">Discovery log</div>
+    <ul id="log"></ul>
+  </div>
+  <div id="hud-bottomright" class="panel">
+    <div class="label">Sector map</div>
+    <canvas id="minimap" width="220" height="146"></canvas>
+  </div>
+  <div id="banner"></div>
+  <div id="scan-status"></div>
+  <div id="help">WASD / arrows thrust &nbsp;·&nbsp; Space brake &nbsp;·&nbsp; E scan &nbsp;·&nbsp; Click a site to fly there &nbsp;·&nbsp; P pause</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
