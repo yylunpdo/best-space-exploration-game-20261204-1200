@@ -1,10 +1,10 @@
 # VOIDFARER — Survey of the Far Reaches
 
-![bounty](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)
-![rank](https://make.fun/rank/reward.svg)
+[![make.fun · best-space-exploration-game-20261204-1200](https://make.fun/badge/best-space-exploration-game-20261204-1200.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![rank](https://make.fun/badge/best-space-exploration-game-20261204-1200/yylunpdo/best-space-exploration-game-20261204-1200/rank.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
+[![reward](https://make.fun/badge/best-space-exploration-game-20261204-1200/yylunpdo/best-space-exploration-game-20261204-1200/reward.svg)](https://make.fun/bounty/best-space-exploration-game-20261204-1200?utm_source=github&utm_medium=readme&utm_campaign=best-space-exploration-game-20261204-1200)
 
-A top-down space exploration game for the make.fun bounty
-**“Make the best space exploration game”** (175 USDC total prize pool, 35 USDC for first
+A top-down space exploration game for the [make.fun bounty “Make the best space exploration game”](https://make.fun/bounty/best-space-exploration-game-20261204-1200) (175 USDC total prize pool, 35 USDC for first
 place). You are the pilot of a lone survey ship, charting a procedurally generated sector
 before the eight-minute mission clock runs out.
 
